@@ -1,0 +1,13 @@
+node_modules/
+dist/
+renderer/vendor/
+renderer/models/
+native/**/x64/
+native/**/Win32/
+native/**/.vs/
+native/softcam/dist/bin/
+native/softcam/dist/lib/
+*.orig
+*.user
+*.log
+native/softcam/.git-upstream/

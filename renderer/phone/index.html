@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e12">
+<title>CamMix no celular</title>
+<style>
+:root{--bg:#0c0e12;--p:#161920;--p2:#1f242e;--l:#2a303c;--t:#e7eaf0;--m:#8a93a6;--a:#4f8cff;--r:#ff4d5e;--ok:#2ecc8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--t);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:14px 16px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--l)}
+header b{color:var(--a)}header span{margin-left:auto;font-size:12px;font-weight:500;color:var(--m)}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+.card{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+h2{margin:0;font-size:16px}
+p{margin:0;color:var(--m);font-size:14px}
+input,select{font:inherit;color:var(--t);background:var(--p2);border:1px solid var(--l);border-radius:10px;padding:11px 12px;width:100%}
+button{font:inherit;font-weight:600;color:var(--t);background:var(--p2);border:1px solid var(--l);border-radius:12px;padding:13px 14px;cursor:pointer}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+button.red{background:var(--r);border-color:var(--r);color:#fff}
+button.on{background:#1b2a44;border-color:var(--a)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+video,#prev{width:100%;border-radius:12px;background:#000;aspect-ratio:16/9;object-fit:cover;display:block}
+#scenes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#scenes button{padding:18px 10px}
+#scenes button.cur{background:var(--r);border-color:var(--r);color:#fff}
+.st{font-size:13px;color:var(--m)}
+.hidden{display:none!important}
+.ico{width:18px;height:18px;flex-shrink:0;vertical-align:-4px}
+header .ico{color:var(--a);width:20px;height:20px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:var(--p2);font-size:12px}
+.pill.live{background:var(--r);color:#fff}
+</style>
+</head>
+<body>
+<header><i data-i="smartphone"></i> Cam<b>Mix</b><span id="st">desconectado</span></header>
+<main>
+  <section id="home" class="card">
+    <h2>Como você quer usar este celular?</h2>
+    <input id="name" placeholder="Nome deste celular (ex.: Celular da Ana)">
+    <input id="pin" placeholder="Código de acesso (se tiver)" inputmode="numeric" class="hidden">
+    <button class="pri" id="goCam"><i data-i="camera"></i> Usar como câmera</button>
+    <button id="goRemote"><i data-i="sliders-horizontal"></i> Usar como controle remoto</button>
+    <p>O celular e o computador precisam estar na mesma rede Wi-Fi.</p>
+  </section>
+
+  <section id="cam" class="card hidden">
+    <video id="local" autoplay playsinline muted></video>
+    <div class="row">
+      <select id="facing"><option value="environment">Câmera traseira</option><option value="user">Câmera frontal</option></select>
+      <select id="quality"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="480">480p</option></select>
+    </div>
+    <div class="row3">
+      <button id="flip"><i data-i="switch-camera"></i> Virar</button>
+      <button id="torch"><i data-i="flashlight"></i> Lanterna</button>
+      <button id="mic"><i data-i="mic-off"></i> Áudio: não</button>
+    </div>
+    <button class="red" id="stopCam">Parar</button>
+    <p class="st" id="camSt">Conectando…</p>
+  </section>
+
+  <section id="remote" class="card hidden">
+    <img id="prev" alt="">
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill" id="rLive">offline</span><span class="pill" id="rRec">não gravando</span></div>
+    <div id="scenes"></div>
+    <div class="row">
+      <button id="cRec"><i data-i="circle-dot"></i> Gravar</button>
+      <button id="cLive"><i data-i="radio"></i> Transmitir</button>
+      <button id="cSnap"><i data-i="camera"></i> Foto</button>
+      <button id="cFreeze"><i data-i="snowflake"></i> Congelar</button>
+      <button id="cMute"><i data-i="mic"></i> Microfone</button>
+      <button id="cVcam"><i data-i="video"></i> Câmera virtual</button>
+      <button id="cText"><i data-i="type"></i> Textos</button>
+      <button id="cDraw"><i data-i="eraser"></i> Limpar desenho</button>
+    </div>
+    <div class="row"><button id="cPrev"><i data-i="chevron-left"></i> Cena anterior</button><button id="cNext">Próxima cena <i data-i="chevron-right"></i></button></div>
+  </section>
+</main>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

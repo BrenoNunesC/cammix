@@ -1,0 +1,5 @@
+<script>
+const wk = new Worker('smoke-worker.js');
+wk.onmessage = e => console.log('worker:', e.data);
+wk.onerror = e => console.log('worker error:', e.message);
+</script>

@@ -1,0 +1,98 @@
+{
+  "name": "cammix",
+  "productName": "CamMix",
+  "version": "1.0.5",
+  "description": "CamMix - estudio de camera ao vivo",
+  "main": "main/main.js",
+  "author": "CamMix",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "prepare-assets": "node scripts/prepare-assets.js",
+    "dist": "node scripts/prepare-assets.js && node scripts/build-icons.js && electron-builder --win nsis",
+    "build-icons": "node scripts/build-icons.js",
+    "release": "node scripts/prepare-assets.js && node scripts/build-icons.js && electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "ffmpeg-static": "^5.3.0",
+    "koffi": "^3.3.8",
+    "nodemailer": "^10.6.1",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "lucide-static": "^1.82.0"
+  },
+  "build": {
+    "appId": "app.cammix",
+    "productName": "CamMix",
+    "copyright": "CamMix",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**",
+      "renderer/**",
+      "assets/**",
+      "package.json",
+      "!renderer/**/*.map",
+      "!**/*.md",
+      "!renderer/**/*.map"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**",
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build-resources/vcam",
+        "to": "vcam"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "CamMix-Setup-${version}.exe",
+      "executableName": "CamMix"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CamMix",
+      "include": "build/installer.nsh",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "BrenoNunesC",
+        "repo": "cammix",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BrenoNunesC/cammix.git"
+  }
+}

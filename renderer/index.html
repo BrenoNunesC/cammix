@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' app: media: data: blob:; img-src 'self' app: media: data: blob:; media-src 'self' app: media: data: blob: mediastream:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' app: media: data: blob:">
+<title>CamMix</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><i></i>Cam<b>Mix</b></div>
+    <span class="sp"></span>
+    <span class="pill" id="pLive" title="Transmissão ao vivo"><span class="dot"></span><span>OFFLINE</span></span>
+    <span class="pill" id="pRec" title="Gravação"><span class="dot"></span><span>REC</span></span>
+    <span class="pill" id="pVcam" title="Câmera virtual (CamMix Camera)"><span class="dot"></span><span>Câmera virtual</span></span>
+    <span class="pill hidden" id="pNdi"><span class="dot"></span><span>NDI</span></span>
+    <span class="pill hidden" id="pPhone"><span class="dot"></span><span>Celular</span></span>
+    <span class="pill hidden ice" id="pFrozen"><span class="dot"></span><span>Congelado</span></span>
+    <span class="pill" id="pFps">— fps</span>
+    <button class="btn ghost" id="bOverlay" title="Painel flutuante sempre visível"><i data-i="app-window"></i> Painel</button>
+    <button class="btn ghost" id="bGallery"><i data-i="images"></i> Galeria</button>
+    <button class="btn ghost" id="bProject"><i data-i="folder-open"></i> Projeto <i data-i="chevron-down"></i></button>
+    <button class="btn ghost" id="bSettings"><i data-i="settings"></i> Configurações</button>
+  </header>
+
+  <aside id="left">
+    <div class="tabs"><button data-tab="layers" class="on">Camadas</button><button data-tab="sources">Fontes</button><button data-tab="audio">Áudio</button></div>
+    <section data-pane="layers" class="pane" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="panehead">
+        <button class="btn pri sm" id="bAddLayer"><i data-i="plus"></i> Adicionar camada</button>
+        <button class="btn sm" id="bLayout" title="Organizar as câmeras da cena"><i data-i="layout-grid"></i> Layout</button>
+      </div>
+      <div class="panebody"><div class="list" id="layerList"></div></div>
+    </section>
+    <section data-pane="sources" class="pane hidden" style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="panehead"><button class="btn pri sm" id="bAddSource"><i data-i="plus"></i> Adicionar fonte</button><button class="btn sm" id="bRefreshDev" title="Reiniciar fontes com erro"><i data-i="refresh-cw"></i></button></div>
+      <div class="panebody"><div class="list" id="sourceList"></div></div>
+    </section>
+    <section data-pane="audio" class="pane hidden" style="flex:1;min-height:0;overflow-y:auto">
+      <div id="mixer"></div>
+    </section>
+  </aside>
+
+  <main id="center">
+    <div id="stageWrap">
+      <div id="stage">
+        <canvas id="out" width="1280" height="720"></canvas>
+        <canvas id="ov"></canvas>
+        <div id="countdown"><span></span></div>
+      </div>
+      <div id="dropHint">Solte para adicionar à cena</div>
+    </div>
+    <div id="drawbar" class="hidden"></div>
+    <div class="toolbar">
+      <div class="seg" id="modeSeg"><button data-mode="edit" class="on"><i data-i="move"></i> Editar</button><button data-mode="draw"><i data-i="pencil"></i> Desenhar</button></div>
+      <button class="btn" id="bSnap" title="Foto da saída"><i data-i="camera"></i> Foto</button>
+      <button class="btn" id="bFreeze" title="Tira uma foto da câmera e deixa no lugar dela"><i data-i="snowflake"></i> Congelar</button>
+      <span class="sp"></span>
+      <button class="btn" id="bVoice" title="Troca de voz e efeitos sonoros (clique direito: liga/desliga)"><i data-i="audio-lines"></i> Voz</button>
+      <button class="btn icon" id="bMic" title="Microfone"><i data-i="mic"></i></button>
+      <div class="meter" title="Nível do microfone"><i id="micMeter"></i></div>
+      <button class="btn" id="bVcam" title="Liga/desliga a CamMix Camera"><i data-i="video"></i> Câmera virtual</button>
+      <button class="btn" id="bRec"><i data-i="circle-dot"></i> Gravar <span id="recTime"></span></button>
+      <button class="btn" id="bLive"><i data-i="radio"></i> Transmitir <span id="liveTime"></span></button>
+    </div>
+  </main>
+
+  <footer id="bottom">
+    <div id="scenes"></div>
+    <div id="trans">
+      <div class="fh" style="margin:0">Transição</div>
+      <select id="transType"></select>
+      <div class="f" style="grid-template-columns:1fr 46px"><input type="range" id="transMs" min="0" max="2000" step="50"><span class="v" id="transMsV"></span></div>
+    </div>
+  </footer>
+
+  <aside id="right"><div id="props"></div></aside>
+</div>
+<div id="toasts"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
